@@ -1,0 +1,20 @@
+# Copy to ~/.dbt/profiles.yml and fill in your own values.
+# Use environment variables for secrets. Never commit real credentials.
+ed_wait_times:
+  target: snowflake
+  outputs:
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: TRANSFORMER
+      warehouse: COMPUTE_WH
+      database: ED_ANALYTICS
+      schema: DBT_DEV
+      threads: 4
+    # Free local check with no Snowflake account: pip install dbt-duckdb
+    duckdb:
+      type: duckdb
+      path: ed_wait_times.duckdb
+      threads: 4
