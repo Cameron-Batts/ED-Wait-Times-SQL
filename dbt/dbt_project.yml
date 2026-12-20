@@ -1,0 +1,24 @@
+name: ed_wait_times
+version: "1.0.0"
+config-version: 2
+profile: ed_wait_times
+
+seed-paths: ["seeds"]
+model-paths: ["models"]
+
+seeds:
+  ed_wait_times:
+    +column_types:
+      # Load every column as text, like the SQLite version. Cleaning happens in staging.
+      "Facility ID": varchar
+      "Score": varchar
+      "Sample": varchar
+      "Footnote": varchar
+      "Hospital overall rating": varchar
+
+models:
+  ed_wait_times:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
